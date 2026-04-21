@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tule Kontaktikeskusesse tööle — Kandideeri 1 minutiga</title>
+<meta name="description" content="Müügitöö kodukontorist. Paindlik graafik, konkurentsivõimeline tasu, toetav meeskond. Kandideeri kohe.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --red: #dc1f26;
+    --red-dark: #b01820;
+    --red-light: #e83d43;
+    --white: #ffffff;
+    --cream: #fff5f0;
+    --ink: #1a0808;
+    --muted: rgba(255, 255, 255, 0.75);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--red);
+    color: var(--white);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+  a { color: inherit; text-decoration: none; }
+
+  .bg-blobs { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.15; }
+  .blob-1 { width: 500px; height: 500px; background: #fff; top: -150px; right: -100px; }
+  .blob-2 { width: 400px; height: 400px; background: #ffb199; bottom: -100px; left: -50px; opacity: 0.2; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  header { padding: 20px 0; position: relative; z-index: 10; }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .logo-mark { width: 32px; height: 32px; background: var(--white); border-radius: 6px; display: grid; place-items: center; color: var(--red); font-weight: 800; font-size: 18px; }
+  .back-link { font-size: 14px; opacity: 0.8; padding: 8px 14px; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; transition: all 0.2s; }
+  .back-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.6); }
+
+  .hero { padding: 40px 0 60px; position: relative; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; font-size: 13px; font-weight: 500; margin-bottom: 24px; animation: fadeUp 0.6s ease-out; }
+  .hero-badge::before { content: ''; width: 8px; height: 8px; background: #6fff9f; border-radius: 50%; box-shadow: 0 0 12px #6fff9f; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .hero h1 { font-size: clamp(40px, 9vw, 88px); margin-bottom: 20px; animation: fadeUp 0.8s ease-out 0.1s both; }
+  .hero h1 .accent { font-style: italic; font-weight: 400; color: var(--cream); }
+  .hero h1 .underline { position: relative; display: inline-block; }
+  .hero h1 .underline::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 6px; background: var(--white); border-radius: 3px; transform: scaleX(0); transform-origin: left; animation: underline 0.8s ease-out 0.9s forwards; }
+  @keyframes underline { to { transform: scaleX(1); } }
+
+  .hero-sub { font-size: clamp(16px, 2.5vw, 20px); max-width: 540px; margin-bottom: 36px; color: var(--muted); animation: fadeUp 0.8s ease-out 0.2s both; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .cta { display: inline-flex; align-items: center; gap: 12px; padding: 20px 36px; background: var(--white); color: var(--red); border-radius: 999px; font-weight: 700; font-size: 18px; font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em; box-shadow: 0 10px 40px rgba(0,0,0,0.25); transition: transform 0.2s, box-shadow 0.2s; animation: fadeUp 0.8s ease-out 0.3s both; }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 15px 50px rgba(0,0,0,0.35); }
+  .cta:active { transform: translateY(0); }
+  .cta-arrow { display: inline-block; transition: transform 0.2s; }
+  .cta:hover .cta-arrow { transform: translateX(4px); }
+
+  .hero-meta { margin-top: 20px; font-size: 14px; color: var(--muted); animation: fadeUp 0.8s ease-out 0.4s both; }
+
+  .quick-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.2); animation: fadeUp 0.8s ease-out 0.5s both; }
+  .fact { text-align: center; }
+  .fact-num { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(28px, 5vw, 44px); font-weight: 800; line-height: 1; margin-bottom: 6px; }
+  .fact-label { font-size: 13px; color: var(--muted); line-height: 1.3; }
+
+  .benefits { background: var(--cream); color: var(--ink); padding: 80px 0 100px; border-radius: 40px 40px 0 0; margin-top: 60px; position: relative; z-index: 2; }
+  .section-label { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); margin-bottom: 16px; }
+  .section-title { font-size: clamp(32px, 6vw, 56px); margin-bottom: 50px; max-width: 720px; }
+  .section-title em { font-style: italic; color: var(--red); font-weight: 400; }
+
+  .benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .benefit { background: var(--white); border-radius: 20px; padding: 28px; border: 1px solid rgba(220, 31, 38, 0.1); transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; position: relative; overflow: hidden; }
+  .benefit:hover { transform: translateY(-4px); border-color: var(--red); box-shadow: 0 20px 40px rgba(220, 31, 38, 0.1); }
+  .benefit-icon { width: 48px; height: 48px; background: var(--red); border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px; color: var(--white); }
+  .benefit h3 { font-size: 20px; margin-bottom: 10px; color: var(--ink); }
+  .benefit p { font-size: 15px; color: #555; line-height: 1.55; }
+  .benefit.wide { grid-column: span 2; background: var(--red); color: var(--white); border-color: var(--red); }
+  .benefit.wide h3 { color: var(--white); }
+  .benefit.wide p { color: var(--muted); }
+  .benefit.wide .benefit-icon { background: var(--white); color: var(--red); }
+  .benefit.wide:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+
+  .role { padding: 90px 0; background: var(--ink); color: var(--white); position: relative; overflow: hidden; }
+  .role::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: var(--red); border-radius: 50%; filter: blur(80px); opacity: 0.4; }
+  .role-inner { max-width: 800px; position: relative; z-index: 2; }
+  .role-title { font-size: clamp(28px, 5vw, 44px); margin-bottom: 24px; }
+  .role-text { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.85); margin-bottom: 18px; }
+  .role-text strong { color: var(--white); font-weight: 600; }
+
+  .final-cta { background: var(--red); padding: 100px 0 80px; text-align: center; position: relative; overflow: hidden; }
+  .final-cta::before { content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 60%); pointer-events: none; }
+  .final-cta-content { position: relative; z-index: 1; }
+  .final-cta h2 { font-size: clamp(36px, 7vw, 64px); margin-bottom: 16px; line-height: 1; }
+  .final-cta p { font-size: 18px; color: var(--muted); margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .final-cta .cta { animation: none; font-size: 20px; padding: 22px 44px; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.5); padding: 30px 0; text-align: center; font-size: 13px; }
+  footer a { color: rgba(255,255,255,0.8); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 24px 0 50px; }
+    .quick-facts { gap: 10px; padding-top: 28px; margin-top: 40px; }
+    .fact-label { font-size: 11px; }
+    .benefits { padding: 60px 0 70px; border-radius: 28px 28px 0 0; }
+    .benefits-grid { grid-template-columns: 1fr; gap: 14px; }
+    .benefit.wide { grid-column: span 1; }
+    .benefit { padding: 24px; }
+    .role { padding: 60px 0; }
+    .final-cta { padding: 70px 0 60px; }
+    .cta { font-size: 17px; padding: 18px 30px; width: 100%; justify-content: center; }
+    .hero-meta { text-align: left; }
+    header { padding: 16px 0; }
+    .logo { font-size: 14px; }
+  }
+
+  .sticky-cta { display: none; position: fixed; bottom: 16px; left: 16px; right: 16px; z-index: 100; background: var(--white); color: var(--red); padding: 16px 24px; border-radius: 999px; font-weight: 700; font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); animation: slideUp 0.4s ease-out 1s both; }
+  @keyframes slideUp { from { transform: translateY(100px); } to { transform: translateY(0); } }
+
+  @media (max-width: 640px) {
+    .sticky-cta { display: block; }
+    body { padding-bottom: 90px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+</div>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="https://ee.kontaktikeskus.ee" class="logo" aria-label="Kontaktikeskus">
+        <span class="logo-mark">K</span>
+        <span>Kontaktikeskus</span>
+      </a>
+      <a href="https://ee.kontaktikeskus.ee" class="back-link">ee.kontaktikeskus.ee</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">Värbame praegu — liitu meie tiimiga</div>
+    <h1>
+      Müügitöö, mis <span class="underline">mahub</span><br>
+      <span class="accent">sinu ellu.</span>
+    </h1>
+    <p class="hero-sub">
+      Tööta kodust. Paindlik graafik. Teeni oma tulemuste eest — kuni 20€/h. Meeskond, kes tegelikult hoolib.
+    </p>
+    <a href="https://ee.kontaktikeskus.ee/karjaar" class="cta">
+      Kandideeri 1 minutiga
+      <span class="cta-arrow">→</span>
+    </a>
+    <div class="hero-meta">⏱ Vormi täitmine võtab vaid 60 sekundit</div>
+
+    <div class="quick-facts">
+      <div class="fact">
+        <div class="fact-num">30h</div>
+        <div class="fact-label">Nädalas,<br>E–R 09–16:30</div>
+      </div>
+      <div class="fact">
+        <div class="fact-num">20€</div>
+        <div class="fact-label">Parima tegija<br>tunnitasu</div>
+      </div>
+      <div class="fact">
+        <div class="fact-num">100%</div>
+        <div class="fact-label">Kodukontor,<br>null liiklust</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="container">
+    <div class="section-label">Miks Kontaktikeskus</div>
+    <h2 class="section-title">Viis asja, mida saad <em>kohe esimesest päevast.</em></h2>
+
+    <div class="benefits-grid">
+
+      <div class="benefit">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Meeskond, kes tõstab su taseme</h3>
+        <p>Kõrval on inimesed, kes teavad, mis töötab, ja jagavad seda avatult. Sinu eesmärgid on ka nende eesmärgid.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Paindlik graafik</h3>
+        <p>E–R 09:00–16:30, 30 tundi nädalas. Graafik kokkuleppel tiimijuhiga — töö ja elu mahuvad mõlemad ühte päeva.</p>
+      </div>
+
+      <div class="benefit wide">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Teenid oma tulemuste eest — miinimum tagatud</h3>
+        <p>Tasu makstakse müügitulemuse järgi. Kui mõni kuu läheb vaiksemalt, maksame vähemalt Eesti miinimumtunnitasu tehtud tundide eest. <strong style="color:#fff;">Parimad tegijad teenivad kuni 20€/h.</strong></p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Täielik kodukontor</h3>
+        <p>Tööta sealt, kus sul on kõige parem keskenduda. Ilma liikluseta, ilma kontoririietuseta.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Kolleegid, kes hoiavad tooni üleval</h3>
+        <p>Positiivne meeskond, kes toetab nii heal kui raskel päeval. Üksi siin keegi ei ole.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="role">
+  <div class="container">
+    <div class="role-inner">
+      <div class="section-label" style="color: #ff8a8f;">Mida sa tegema hakkad</div>
+      <h2 class="role-title">Helistad. Kuulad. Pakud lahendust.</h2>
+      <p class="role-text">
+        Sinu päev möödub helistades olemasolevatele ja potentsiaalsetele klientidele. <strong>Sa ei müü tundmatuid asju tundmatutele inimestele</strong> — meil on tugevad kliendid (G4S, Postimees jt), kelle tooted ja teenused tegelikult lahendavad probleeme.
+      </p>
+      <p class="role-text">
+        Saad põhjaliku koolituse, valmis skriptid ja tiimijuhi, kes on sinu jaoks olemas. Esimestel nädalatel keegi ei oota, et sa oleks staar — ootame, et sa tahad õppida.
+      </p>
+      <p class="role-text">
+        Kui see kõlab sinu moodi, <strong>vajuta allpool nuppu ja täida vorm</strong>. Võtame ühendust samal päeval.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container final-cta-content">
+    <h2>Valmis alustama?</h2>
+    <p>Vormi täitmine võtab 1 minuti. Järgmise sammuni jõuad täna.</p>
+    <a href="https://ee.kontaktikeskus.ee/karjaar" class="cta">
+      Täida ankeet kohe
+      <span class="cta-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 Kontaktikeskus · <a href="https://ee.kontaktikeskus.ee">ee.kontaktikeskus.ee</a>
+  </div>
+</footer>
+
+<a href="https://ee.kontaktikeskus.ee/karjaar" class="sticky-cta">
+  Kandideeri 1 minutiga →
+</a>
+
+</body>
+</html>
